@@ -6,21 +6,21 @@ const WA = "916303040951";
 const GENERAL_WA_MESSAGE = "Hi TRUFIT GYM! I would like to know more about your gym, memberships, programs, and supplements.";
 const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
 const media = {
-  branchLogo: "https://i.ibb.co/1BSy8Jn/trufit-gym-logo.avif",
-  branchOneAdd: "https://i.ibb.co/hF34zrB1/b1-1-jpg.jpg",
-  branchOneInsideView1: "https://i.ibb.co/prfVzF36/b1-2-jpg.jpg",
-  branchOneInsideView2: "https://i.ibb.co/1pgnPgg/b1-3-jpg.jpg",
-  branchOneExterior: "https://i.ibb.co/jvZ1DfjG/b1-4-jpg.jpg",
-  branchOneGympic: "https://i.ibb.co/99LCD74w/b1-5-jpg.jpg",
-  branchOneOutdoor: "https://i.ibb.co/xtgqZDy8/b1-6-jpg.jpg",
-  branchOneOutdoorWorkout: "https://i.ibb.co/nN9H9KWR/b1-7-jpg.jpg",
-  branchOneAward1: "https://i.ibb.co/WNM70ytM/b1-8-jpg.jpg",
-  branchOneAward2: "https://i.ibb.co/Nd0XS4qP/b1-9-jpg.jpg",
-  branchTwoGym1: "https://i.ibb.co/QgnjLpP/b2-1-jpg.jpg",
-  branchTwoGym2: "https://i.ibb.co/wrwggwTN/b2-2-jpg.jpg",
-  branchTwoGym3: "https://i.ibb.co/zTRT76st/b2-3-jpg.jpg",
-  branchTwoGym4: "https://i.ibb.co/210phD0b/b2-4-jpg.jpg",
-  branchTwoGym5: "https://ibb.co",
+  branchLogo: "/images/logo.jpg",
+  branchOneAdd: "/images/b1_1.jpg",
+  branchOneInsideView1: "/images/b1_2.jpg",
+  branchOneInsideView2: "/images/b1_3.jpg",
+  branchOneExterior: "/images/b1_4.jpg",
+  branchOneGympic: "/images/b1_5.jpg",
+  branchOneOutdoor: "/images/b1_6.jpg",
+  branchOneOutdoorWorkout: "/images/b1_7.jpg",
+  branchOneAward1: "/images/b1_8.jpg",
+  branchOneAward2: "/images/b1_9.jpg",
+  branchTwoGym1: "/images/b2_1.jpg",
+  branchTwoGym2: "/images/b2_2.jpg",
+  branchTwoGym3: "/images/b2_3.jpg",
+  branchTwoGym4: "/images/b2_4.jpg",
+  branchTwoGym5: "/images/b2_5.jpg",
   videos: [
     { src: "https://files.catbox.moe/ip1j38.mp4", label: "01 / DR. ARCHANA (NTPC)", caption: "Health & lifestyle insights at Trufit" },
     { src: "https://files.catbox.moe/issyjb.mp4", label: "02 / STRENGTH COACHING", caption: "Guided coaching & progressive strength" },
@@ -99,10 +99,16 @@ function App() {
     const lines = cart.map((item) => `• ${item.name} (${item.flavor}, ${item.size}) × ${item.qty} — ₹${item.price * item.qty}`).join("\n");
     window.open(wa(`Hi TRUFIT GYM! I'd like to order:\n${lines}\n\nEstimated total: ₹${cartTotal}\nPickup / delivery: ${fulfillment}\nName: \nPhone: `), "_blank");
   };
-  const submitTrial = (event) => {
-    event.preventDefault();
-    window.open(wa(`Hello TRUFIT GYM! 👋\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\nName: ${trial.name}\nPhone: ${trial.phone}\nBranch: ${trial.branch}\nGoal: ${trial.goal}\nPreferred time: ${trial.time}\n\nPlease share your available time for a quick call or visit.Thank you!`), "_blank");
-  };
+ const submitTrial = (event) => {
+  event.preventDefault();
+  window.open(
+    wa(
+      `Hello TRUFIT GYM! \uD83D\uDC4B\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\n\n• *Name:* ${trial.name}\n• *Phone:* ${trial.phone}\n• *Branch:* ${trial.branch}\n• *Goal:* ${trial.goal}\n• *Preferred Time:* ${trial.time}\n\nPlease share your available time for a quick call or visit. Thank you!`
+    ),
+    "_blank"
+  );
+};
+
 
   return <div className="site-shell">
     <div className="top-strip"><span><span className="live-dot" /> Ramagundam&apos;s highest-rated fitness center</span><span className="top-note">4.9★ from 117+ Google & Justdial reviews</span></div>
@@ -124,7 +130,7 @@ function App() {
           <div className="hero-proof"><div className="avatar-stack"><span>Q</span><span>Z</span><span>R</span><span>+</span></div><div><strong>Trusted by 500+ members</strong><small>Women-friendly &amp; family-friendly fitness community</small></div></div>
         </div>
         <div className="hero-visual">
-          <div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url(${media.branchLogo})` }} />
+          <div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url(${media.branchLogo})`, filter: "none" }} />
           <div className="hero-image-label"><span>01</span><div><strong>Built in Ramagundam.</strong><small>Strength is a local thing.</small></div></div>
           <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
         </div>
@@ -183,7 +189,7 @@ function App() {
           <div className="review-card" style={{ marginBottom: "20px" }}>
             <div className="stars">★★★★★</div>
             <p>“Excellent professional trainers with a truly women-friendly and family-friendly environment where parents, spouses, and children can all work out together. Custom training packages tailored to our requirements and refreshing outdoor gym activities make Trufit stand out!”</p>
-            <div className="reviewer"><span>F</span><div><strong>Family Member</strong><small>Verified Google Review · Ramagundam</small></div></div>
+            <div className="reviewer"><span>T</span><div><strong>Trufit Gym Client</strong><small>Verified Google Review · Ramagundam</small></div></div>
           </div>
           <div className="review-mini"><span>Q</span><p>“The equipment is top class and the trainers are very supportive. I have seen a big change in my strength and confidence.”<strong>Qamar <small>Member since 2023 · FCI X Roads</small></strong></p></div>
           <div className="review-mini"><span>Z</span><p>“Best gym in Ramagundam. Clean, motivating and the coaches always push you the right way.”<strong>Zaki <small>Long-term member</small></strong></p></div>
