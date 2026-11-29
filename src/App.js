@@ -172,9 +172,10 @@ const submitTrial = (event) => {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "16px" }}>
           {media.videos.map((vid) => (
             <div key={vid.src} style={{ background: "var(--panel)", border: "1px solid #262d35", display: "flex", flexDirection: "column" }}>
-              <video controls preload="metadata" style={{ width: "100%", height: "320px", objectFit: "cover", background: "#000" }}>
+             <video controls preload="auto" playsInline style={{ width: "100%", height: "320px", objectFit: "cover", background: "#000" }}>
                 <source src={vid.src} type="video/mp4" />
-              </video>
+             </video>
+
               <div style={{ padding: "14px" }}>
                 <span style={{ color: "var(--lime)", font: "9px 'DM Mono', monospace", display: "block", marginBottom: "6px" }}>{vid.label}</span>
                 <p style={{ color: "#c0c5cb", fontSize: "12px", lineHeight: 1.5, margin: 0 }}>{vid.caption}</p>
