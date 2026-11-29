@@ -77,7 +77,7 @@ function App() {
   };
   const submitTrial = (event) => {
     event.preventDefault();
-    window.open(wa(`Hi TRUFIT GYM! I'd like to claim a free trial session.\nName: ${trial.name}\nPhone: ${trial.phone}\nBranch: ${trial.branch}\nGoal: ${trial.goal}\nPreferred time: ${trial.time}`), "_blank");
+    window.open(wa(`Hello TRUFIT GYM! 👋\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\nName: ${trial.name}\nPhone: ${trial.phone}\nBranch: ${trial.branch}\nGoal: ${trial.goal}\nPreferred time: ${trial.time}\n\nPlease share your available time for a quick call or visit.Thank you!`), "_blank");
   };
 
   return <div className="site-shell">
