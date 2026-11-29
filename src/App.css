@@ -15,7 +15,7 @@
 
 .media-tile:hover video {
   transform: scale(1.07);
-  filter: grayscale(0);
+  filter: none;
 }
 
 
