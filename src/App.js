@@ -26,7 +26,7 @@ const media = {
     { src: "https://files.catbox.moe/issyjb.mp4", label: "02 / STRENGTH COACHING", caption: "Guided coaching & progressive strength" },
     { src: "https://files.catbox.moe/e1tzb7.mp4", label: "03 / COUPLE & FAMILY WORKOUTS", caption: "Partner mobility & open-air functional exercises on our rooftop turf" },
     { src: "https://files.catbox.moe/jsnf1a.mp4", label: "04 / ADV. PETTAM SRINIVAS (NTPC)", caption: "Morning sunlight, Vitamin D & daily fitness for all ages at Trufit" },
-    { src: "https://files.catbox.moe/dan250.mp4", label: "05 / CONSISTENCY & DISCIPLINE", caption: "Women-friendly & group outdoor conditioning sessions" },
+    { src: "https://files.catbox.moe/dan250.mp4#t=2", label: "05 / CONSISTENCY & DISCIPLINE", caption: "Women-friendly & group outdoor conditioning sessions" },
   ],
 };
 
@@ -239,14 +239,14 @@ function App() {
 function Branch({ number, name, tag, image, address, instagram, onDirections }) {
   return (
     <article className="branch-card">
-      <div className="branch-image"><div className="branch-image-bg" style={{ backgroundImage: `linear-gradient(140deg,rgba(11,13,16,.2),rgba(11,13,16,.78)),url(${image})` }} /><span className="branch-num">{number}</span><span className="branch-tag">{tag}</span></div>
+      <div className="branch-image"><div className="branch-image-bg" style={{ backgroundImage: `linear-gradient(140deg,rgba(11,13,16,.2),rgba(11,13,16,.78)),url(${image})`,filter: "none" }} /><span className="branch-num">{number}</span><span className="branch-tag">{tag}</span></div>
       <div className="branch-content">
         <h3>{name}</h3>
         <p className="address"><MapPin size={15} />{address}</p>
         <p className="hours"><Clock3 size={15} /> Mon–Sat: 5:00–10:00 AM &amp; 5:00–9:30 PM<br /><span>Sunday: 5:00–10:00 AM · Same timings for all</span></p>
         <div className="branch-social"><Instagram size={15} /> {instagram}</div>
         <div className="card-actions">
-          <a className="button button-dark" href={wa(`Hello TRUFIT GYM Team! 👋 I visited your website and would like to enquire about memberships at the ${name} branch. Please share your available time to connect.`)} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a>
+          <a className="button button-dark" href={wa(`Hello TRUFIT GYM Team! \uD83D\uDC4B I visited your website and would like to enquire about memberships at the ${name} branch. Please share your available time to connect.`)} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a>
           <button className="button button-outline" onClick={onDirections}>Directions <ArrowUpRight size={15} /></button>
         </div>
       </div>
