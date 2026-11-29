@@ -3,10 +3,8 @@ import "./App.css";
 import { ArrowUpRight, ChevronDown, ChevronRight, Clock3, Dumbbell, Instagram, MapPin, Menu, MessageCircle, Minus, Plus, ShoppingBag, Star, X, Zap } from "lucide-react";
 
 const WA = "916303040951";
-const WAVE = String.fromCodePoint(0x1F44B);
-const GENERAL_WA_MESSAGE = `Hello TRUFIT GYM! ${WAVE} I would like to know more about your gym, memberships, programs, and supplements. Please share your available time for a quick call or visit.`;
-const wa = (message = GENERAL_WA_MESSAGE) => `https://whatsapp.com{WA}&text=${encodeURIComponent(message)}`;
-
+const GENERAL_WA_MESSAGE = "Hello TRUFIT GYM Team! I visited your official website and would like to book a Free Trial Session & enquire about membership packages. Please share your available time for a quick call or visit. Thank you!";
+const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me{WA}?text=${encodeURIComponent(message)}`;
 
 const media = {
   branchLogo: "/trufit%20gym%20fcx%20photos/logo.jpg.jpg",
@@ -98,19 +96,20 @@ function App() {
     setCartOpen(true);
   };
   const updateQty = (key, delta) => setCart((items) => items.map((item) => item.key === key ? { ...item, qty: Math.max(0, item.qty + delta) } : item).filter((item) => item.qty));
-  const orderCart = () => {
+   const orderCart = () => {
     const lines = cart.map((item) => `• ${item.name} (${item.flavor}, ${item.size}) × ${item.qty} — ₹${item.price * item.qty}`).join("\n");
-    window.open(wa(`Hi TRUFIT GYM! I'd like to order:\n${lines}\n\nEstimated total: ₹${cartTotal}\nPickup / delivery: ${fulfillment}\nName: \nPhone: `), "_blank");
+    window.location.assign(wa(`Hello TRUFIT GYM Team! I'd like to order:\n${lines}\n\nEstimated total: ₹${cartTotal}\nPickup / delivery: ${fulfillment}\nName: \nPhone: `));
   };
-const submitTrial = (event) => {
-  event.preventDefault();
-  window.open(
-    wa(
-      `Hello TRUFIT GYM! ${WAVE}\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\n\n• *Name:* ${trial.name}\n• *Phone:* ${trial.phone}\n• *Branch:* ${trial.branch}\n• *Goal:* ${trial.goal}\n• *Preferred Time:* ${trial.time}\n\nPlease share your available time for a quick call or visit. Thank you!`
-    ),
-    "_blank"
-  );
-};
+
+  const submitTrial = (event) => {
+    event.preventDefault();
+    window.location.assign(
+      wa(
+        `Hello TRUFIT GYM Team!\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\n\n• *Name:* ${trial.name}\n• *Phone:* ${trial.phone}\n• *Branch:* ${trial.branch}\n• *Goal:* ${trial.goal}\n• *Preferred Time:* ${trial.time}\n\nPlease share your available time for a quick call or visit. Thank you!`
+      )
+    );
+  };
+
 
   return <div className="site-shell">
     <div className="top-strip"><span><span className="live-dot" /> Ramagundam&apos;s highest-rated fitness center</span><span className="top-note">4.9★ from 117+ Google & Justdial reviews</span></div>
@@ -235,10 +234,29 @@ const submitTrial = (event) => {
     </footer>
 
     <div className="mobile-bottom"><button onClick={() => scrollTo("trial")}><Zap size={17} /> Free Trial</button><button onClick={() => scrollTo("store")}><ShoppingBag size={17} /> Shop Supplements</button></div>
-    {showDirections && <div className="modal-backdrop" onClick={() => setShowDirections(null)}><div className="direction-modal" onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setShowDirections(null)}><X /></button><span className="section-kicker lime">GET THERE</span><h3>{showDirections === "fci" ? "FCI X Roads" : "Laxmi Nagar"}</h3><p>Open Google Maps for directions to the {showDirections === "fci" ? "main" : "Godavarikhani"} branch.</p><a className="button button-lime" href={`https://google.com{encodeURIComponent(showDirections === "fci" ? "TRUFIT GYM FCI X Roads Ramagundam" : "TRUFIT GYM Laxmi Nagar Godavarikhani")}`} target="_blank" rel="noreferrer">Open Google Maps <ArrowUpRight size={17} /></a></div></div>}
-    {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(e) => e.stopPropagation()}><div className="drawer-head"><div><span className="section-kicker lime">YOUR BAG</span><h3>Ready to fuel up?</h3></div><button onClick={() => setCartOpen(false)}><X /></button></div>{cart.length === 0 ? <div className="empty-cart"><ShoppingBag size={36} /><p>Your bag is waiting.<br />Pick your fuel from the rack.</p><button className="button button-lime" onClick={() => { setCartOpen(false); scrollTo("store"); }}>Browse store</button></div> : <><div className="cart-items">{cart.map((item) => <div className="cart-item" key={item.key}><div><strong>{item.name}</strong><small>{item.flavor} · {item.size}</small></div><div className="qty-controls"><button onClick={() => updateQty(item.key, -1)}><Minus size={13} /></button><span>{item.qty}</span><button onClick={() => updateQty(item.key, 1)}><Plus size={13} /></button></div><b>₹{item.price * item.qty}</b></div>)}</div><div className="checkout"><label>Pickup / delivery<select value={fulfillment} onChange={(e) => setFulfillment(e.target.value)}><option>Gym Pickup — FCI X Roads</option><option>Gym Pickup — Laxmi Nagar</option><option>Local Ramagundam Delivery</option></select></label><div className="total-row"><span>Estimated total</span><strong>₹{cartTotal.toLocaleString("en-IN")}</strong></div><button className="button button-lime full-button" onClick={orderCart}>Place Order on WhatsApp <MessageCircle size={17} /></button><small className="checkout-note">We&apos;ll confirm availability, authenticity and final price on WhatsApp.</small></div></>}</aside></div>}
-  </div>;
-}
+       {showDirections && (
+      <div className="modal-backdrop" onClick={() => setShowDirections(null)} style={{ zIndex: 9999 }}>
+        <div className="direction-modal" onClick={(e) => e.stopPropagation()}>
+          <button className="modal-close" onClick={() => setShowDirections(null)}><X /></button>
+          <span className="section-kicker lime">GET THERE</span>
+          <h3>{showDirections === "fci" ? "FCI X Roads" : "Laxmi Nagar"}</h3>
+          <p>Open Google Maps for directions to the {showDirections === "fci" ? "main" : "Godavarikhani"} branch.</p>
+          <a
+            className="button button-lime"
+            href={
+              showDirections === "fci"
+                ? "https://google.com"
+                : "https://google.com"
+            }
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open Google Maps <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </div>
+    )}
+
 
 function Branch({ number, name, tag, image, address, instagram, onDirections }) {
   return (
