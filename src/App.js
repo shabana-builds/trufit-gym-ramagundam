@@ -3,9 +3,9 @@ import "./App.css";
 import { ArrowUpRight, ChevronDown, ChevronRight, Clock3, Dumbbell, Instagram, MapPin, Menu, MessageCircle, Minus, Plus, ShoppingBag, Star, X, Zap } from "lucide-react";
 
 const WA = "916303040951";
-const WAVE = String.fromCodePoint(0x1F44B);
-const GENERAL_WA_MESSAGE = "Hi TRUFIT GYM! I would like to know more about your gym, memberships, programs, and supplements.";
-const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
+const GENERAL_WA_MESSAGE = "Hello TRUFIT GYM Team! I visited your official website and would like to book a Free Trial Session & enquire about membership packages. Please share your available time for a quick call or visit. Thank you!";
+const wa = (message = GENERAL_WA_MESSAGE) => "https://whatsapp.com" + encodeURIComponent(message) + "&type=phone_number&app_absent=0";
+
 
 
 const media = {
@@ -103,14 +103,16 @@ function App() {
     window.location.assign(wa(`Hello TRUFIT GYM Team! I'd like to order:\n${lines}\n\nEstimated total: ₹${cartTotal}\nPickup / delivery: ${fulfillment}\nName: \nPhone: `));
   };
 
-  const submitTrial = (event) => {
+   const submitTrial = (event) => {
     event.preventDefault();
-    window.location.assign(
+    window.open(
       wa(
         `Hello TRUFIT GYM Team!\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\n\n• *Name:* ${trial.name}\n• *Phone:* ${trial.phone}\n• *Branch:* ${trial.branch}\n• *Goal:* ${trial.goal}\n• *Preferred Time:* ${trial.time}\n\nPlease share your available time for a quick call or visit. Thank you!`
-      )
+      ),
+      "_blank"
     );
   };
+
 
 
   return <div className="site-shell">
@@ -262,7 +264,12 @@ function App() {
 }
 
 
-function Branch({ number, name, tag, image, address, instagram, onDirections }) {
+function Branch({ number, name, tag, image, address, instagram }) {
+  const mapsUrl =
+    name === "FCI X Roads"
+      ? "https://www.google.com/maps/place/TRUFIT+GYM/@18.76189,79.4833503,17z/data=!4m10!1m2!2m1!1sTRUFIT+GYM,+Hyundai+Showroom+Upstairs,+FCI+X+Roads,+near+More+Supermarket+%26+SBI+Bank,+TTS+Twp,+Ramagundam,+Telangana+505215!3m6!1s0x3a32cfb328cc5097:0x60988ec28ce7e049!8m2!3d18.76189!4d79.4833503!15sCntUUlVGSVQgR1lNLCBIeXVuZGFpIFNob3dyb29tIFVwc3RhaXJzLCBGQ0kgWCBSb2FkcywgbmVhciBNb3JlIFN1cGVybWFya2V0ICYgU0JJIEJhbmssIFRUUyBUd3AsIFJhbWFndW5kYW0sIFRlbGFuZ2FuYSA1MDUyMTUiA4gBAZIBA2d5beABAA!16s%2Fg%2F11y1x31mgk?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+      : "https://www.google.com/maps/place/Trufit+gym+Godavarikhani/@18.755684,79.4963407,15z/data=!4m10!1m2!2m1!1sTRUFIT+GYM,+H.No.+18-5-21,+Gayatri+Bank+Upstairs,+Laxmi+Nagar,+Godavarikhani,+Ramagundam,+Telangana+505209!3m6!1s0x3a32cf006e0207d9:0x14cadb164df25ece!8m2!3d18.749478!4d79.509331!15sCmpUUlVGSVQgR1lNLCBILk5vLiAxOC01LTIxLCBHYXlhdHJpIEJhbmsgVXBzdGFpcnMsIExheG1pIE5hZ2FyLCBHb2RhdmFyaWtoYW5pLCBSYW1hZ3VuZGFtLCBUZWxhbmdhbmEgNTA1MjA5IgOIAQGSAQNneW3gAQA!16s%2Fg%2F11z3zq_3g_?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D";
+
   return (
     <article className="branch-card">
       <div className="branch-image">
@@ -284,13 +291,20 @@ function Branch({ number, name, tag, image, address, instagram, onDirections }) 
         <div className="card-actions">
           <a
             className="button button-dark"
-            href={wa(`Hello TRUFIT GYM Team! ${WAVE} I visited your website and would like to enquire about memberships at the ${name} branch. Please share your available time for a quick call or visit.`)}
+            href={wa(`Hello TRUFIT GYM Team! I visited your website and would like to enquire about memberships at the ${name} branch. Please share your available time for a quick call or visit.`)}
             target="_blank"
             rel="noreferrer"
           >
             <MessageCircle size={15} /> WhatsApp
           </a>
-          <button className="button button-outline" onClick={onDirections}>Directions <ArrowUpRight size={15} /></button>
+          <a
+            className="button button-outline"
+            href={mapsUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Directions <ArrowUpRight size={15} />
+          </a>
         </div>
       </div>
     </article>
