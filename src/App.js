@@ -90,34 +90,175 @@ function App() {
       <div className="header-actions"><button className="cart-button" onClick={() => setCartOpen(true)} data-testid="header-cart-button"><ShoppingBag size={17} /><span className="cart-count">{cartCount}</span></button><a href={wa()} target="_blank" rel="noreferrer" className="button button-lime header-cta" data-testid="header-free-trial-button"><MessageCircle size={16} /> Book Free Trial</a><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} data-testid="mobile-menu-button">{menuOpen ? <X /> : <Menu />}</button></div>
     </header>
 
-    <main id="top">
-      <section className="hero section-wrap"><div className="hero-copy"><div className="eyebrow"><span>EST. 2023</span><i /> FOUNDED BY MOHAMMAD ABDUL SHAKEEL</div><h1>Train harder.<br /><span>Fuel smarter.</span><br />Transform at Trufit.</h1><p className="hero-sub">Ramagundam&apos;s highest-rated fitness center — now across 2 locations with certified coaching, custom programs, and 100% authentic nutrition & supplements.</p><div className="hero-actions"><button className="button button-lime" onClick={() => scrollTo("trial")} data-testid="hero-trial-button">Claim Free Trial Session <ArrowUpRight size={18} /></button><button className="button button-ghost" onClick={() => scrollTo("store")} data-testid="hero-shop-button">Shop Gym Supplements <ShoppingBag size={17} /></button></div><div className="hero-proof"><div className="avatar-stack"><span>Q</span><span>Z</span><span>R</span><span>+</span></div><div><strong>Trusted by 500+ members</strong><small>Join the strongest community in town</small></div></div></div><div className="hero-visual"><div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url(${media.branchOneGym})` }} /><div className="hero-image-label"><span>01</span><div><strong>Built in Ramagundam.</strong><small>Strength is a local thing.</small></div></div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></div></section>
-      <section className="stats-bar section-wrap" data-testid="trust-stats"><div><strong>4.9<span>★</span></strong><small>Rated by members</small></div><div><strong>02</strong><small>Ramagundam branches</small></div><div><strong>5:00<span>AM</span></strong><small>Early opening</small></div><div><strong>100<span>%</span></strong><small>Genuine supplements</small></div></section>
+   <main id="top">
+      <section className="hero section-wrap">
+        <div className="hero-copy">
+          <div className="eyebrow"><span>EST. 2023</span><i /> FOUNDED BY MOHAMMAD ABDUL SHAKEEL</div>
+          <h1>Train harder.<br /><span>Fuel smarter.</span><br />Transform at Trufit.</h1>
+          <p className="hero-sub">Ramagundam&apos;s highest-rated women-friendly &amp; family-friendly fitness center — now across 2 locations with certified coaching, custom programs, outdoor gym activities, and 100% authentic nutrition &amp; supplements.</p>
+          <div className="hero-actions"><button className="button button-lime" onClick={() => scrollTo("trial")}>Claim Free Trial Session <ArrowUpRight size={18} /></button><button className="button button-ghost" onClick={() => scrollTo("store")}>Shop Gym Supplements <ShoppingBag size={17} /></button></div>
+          <div className="hero-proof"><div className="avatar-stack"><span>Q</span><span>Z</span><span>R</span><span>+</span></div><div><strong>Trusted by 500+ members</strong><small>Women-friendly &amp; family-friendly fitness community</small></div></div>
+        </div>
+        <div className="hero-visual">
+          <div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url(${media.branchOneInsideView1})` }} />
+          <div className="hero-image-label"><span>01</span><div><strong>Built in Ramagundam.</strong><small>Strength is a local thing.</small></div></div>
+          <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
+        </div>
+      </section>
 
-      <section className="section-wrap intro-section"><div className="section-kicker">01 / FIND YOUR FLOOR</div><div className="section-heading"><div><h2>Two branches.<br /><span>One standard.</span></h2></div><p>Wherever you are in Ramagundam, your next breakthrough is closer than you think. Same coaching energy, same early starts, same Trufit standard.</p></div><div className="branch-grid" id="branches"><Branch number="01" name="FCI X Roads" tag="FLAGSHIP" image={media.branchOneExterior} address="Hyundai Showroom Upstairs, FCI X Roads, near More Supermarket & SBI Bank, TTS Twp, Ramagundam – 505215" instagram="@trufitgym2023" onDirections={() => setShowDirections("fci")} /><Branch number="02" name="Laxmi Nagar" tag="GODAVARIKHANI" image={media.branchTwoGym} address="H.No. 18-5-21, Gayatri Bank Upstairs, Laxmi Nagar, Godavarikhani, Ramagundam – 505209" instagram="@trufitgym2026  /  @trufitgym_2" onDirections={() => setShowDirections("laxmi")} /></div></section>
+      <section className="stats-bar section-wrap"><div><strong>4.9<span>★</span></strong><small>Rated by members</small></div><div><strong>02</strong><small>Ramagundam branches</small></div><div><strong>5:00<span>AM</span></strong><small>Early opening</small></div><div><strong>100<span>%</span></strong><small>Genuine supplements</small></div></section>
 
-      <section className="store-section" id="store"><div className="section-wrap"><div className="section-kicker lime">02 / TRUFIT NUTRITION</div><div className="section-heading store-heading"><div><h2>Fuel the work.<br /><span>Trust the source.</span></h2></div><p>100% authentic supplements, handpicked for your goals. Choose your flavour, add to bag, and order straight from the gym.</p></div><div className="store-toolbar"><div className="filter-tabs" data-testid="product-category-tabs">{["All Products", "Whey & Mass Gainers", "Protein Oats & Muesli", "Peanut Butter", "Pre-Workout & Creatine"].map((item) => <button className={category === item ? "active" : ""} onClick={() => setCategory(item)} key={item} data-testid={`filter-${item.toLowerCase().replaceAll(" ", "-")}`}>{item}</button>)}</div><button className="cart-pill" onClick={() => setCartOpen(true)} data-testid="store-cart-button"><ShoppingBag size={16} /> Bag <b>{cartCount}</b></button></div><div className="product-grid">{filtered.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} />)}</div></div></section>
+      <section className="section-wrap intro-section">
+        <div className="section-kicker">01 / FIND YOUR FLOOR</div>
+        <div className="section-heading"><div><h2>Two branches.<br /><span>One standard.</span></h2></div><p>Wherever you are in Ramagundam, your next breakthrough is closer than you think. Same coaching energy, same early starts, same Trufit standard.</p></div>
+        <div className="branch-grid" id="branches">
+          <Branch number="01" name="FCI X Roads" tag="MAIN BRANCH" image={media.branchOneAdd} address="Hyundai Showroom Upstairs, FCI X Roads, near More Supermarket & SBI Bank, TTS Twp, Ramagundam – 505215" instagram="@trufitgym2023" onDirections={() => setShowDirections("fci")} />
+          <Branch number="02" name="Laxmi Nagar" tag="GODAVARIKHANI" image={media.branchTwoGym1} address="H.No. 18-5-21, Gayatri Bank Upstairs, Laxmi Nagar, Godavarikhani, Ramagundam – 505209" instagram="@trufitgym2026  /  @trufitgym_2" onDirections={() => setShowDirections("laxmi")} />
+        </div>
+        <div style={{ marginTop: "40px" }}>
+          <div className="filter-tabs" style={{ marginBottom: "20px" }}>
+            <button className={activeGallery === "fci" ? "active" : ""} onClick={() => setActiveGallery("fci")}>FCI X Roads Photos ({branchGalleries.fci.length})</button>
+            <button className={activeGallery === "laxmi" ? "active" : ""} onClick={() => setActiveGallery("laxmi")}>Laxmi Nagar Photos ({branchGalleries.laxmi.length})</button>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "16px" }}>
+            {branchGalleries[activeGallery].map((photo, idx) => (
+              <div key={idx} className="media-tile" style={{ height: "240px", border: "1px solid #252c34" }}>
+                <img src={photo.url} alt={photo.title} />
+                <span>{photo.title}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <section className="section-wrap programs-section" id="programs"><div className="section-kicker">03 / HOW WE TRAIN</div><div className="section-heading"><div><h2>More than a workout.<br /><span>A way forward.</span></h2></div><p>Your goals are personal. Your training should be too. Find the lane that gets you moving — and a coach who keeps you there.</p></div><div className="program-grid">{programs.map(([num, title, desc, icon]) => <article className="program-card" key={num}><span className="program-num">{num}</span><div className={`program-icon icon-${icon}`}><Dumbbell size={21} /></div><h3>{title}</h3><p>{desc}</p><a href={wa()} target="_blank" rel="noreferrer" data-testid={`program-${num}-link`}>Explore program <ArrowUpRight size={15} /></a></article>)}</div></section>
+    <section className="social-section section-wrap">
+        <div className="section-kicker">05 / THE TRUFIT COMMUNITY</div>
+        <div className="social-heading">
+          <h2>See the energy.<br /><span>Feel the difference.</span></h2>
+          <a className="text-link" href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram size={18} /> @imshakku <ArrowUpRight size={15} /></a>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "16px" }}>
+          {media.videos.map((vid) => (
+            <div key={vid.src} style={{ background: "var(--panel)", border: "1px solid #262d35", display: "flex", flexDirection: "column" }}>
+              <video controls preload="metadata" style={{ width: "100%", height: "320px", objectFit: "cover", background: "#000" }}>
+                <source src={vid.src} type="video/mp4" />
+              </video>
+              <div style={{ padding: "14px" }}>
+                <span style={{ color: "var(--lime)", font: "9px 'DM Mono', monospace", display: "block", marginBottom: "6px" }}>{vid.label}</span>
+                <p style={{ color: "#c0c5cb", fontSize: "12px", lineHeight: 1.5, margin: 0 }}>{vid.caption}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <section className="membership-section" id="memberships"><div className="section-wrap"><div className="section-kicker lime">04 / MEMBERSHIPS</div><div className="section-heading"><div><h2>Make the commitment.<br /><span>Keep the promise.</span></h2></div><p>Simple plans for serious progress. Sample rates shown — contact the team for current offers and availability.</p></div><div className="plans-grid"><Plan title="Starter" duration="1 Month" price="₹1,499" note="Perfect for your first month of momentum" /><Plan title="Transformation" duration="3 Months" price="₹3,499" note="The sweet spot for visible change" popular /><Plan title="Annual Pro" duration="12 Months" price="₹9,999" note="Best value + free diet consultation" /></div></div></section>
-
-      <section className="social-section section-wrap"><div className="section-kicker">05 / THE TRUFIT COMMUNITY</div><div className="social-heading"><h2>See the energy.<br /><span>Feel the difference.</span></h2><a className="text-link" href="https://www.instagram.com/trufitgym2023/" target="_blank" rel="noreferrer" data-testid="instagram-main-link"><Instagram size={18} /> @trufitgym2023 <ArrowUpRight size={15} /></a></div><div className="media-grid"><a className="media-tile media-large" href={media.workoutVideo} target="_blank" rel="noreferrer" data-testid="uploaded-workout-video"><video src={media.workoutVideo} autoPlay muted loop playsInline /><span className="play-badge">▶</span><small>TRUFIT TRAINING VIDEO ↗</small></a><Media src={media.branchOneGym} label="01 / FCI X ROADS" /><Media src={media.branchOneOutdoor} label="02 / FUNCTIONAL" /><Media src={media.branchTwoGym} label="03 / LAXMI NAGAR" /><Media src={media.branchOneExterior} label="04 / FLAGSHIP" /><div className="media-tile quote-tile"><span>“</span><p>The trainers actually care about your progress.</p><small>— Qamar, Trufit member</small></div></div></section>
-
-      <section className="review-trial section-wrap" id="reviews"><div className="reviews-col"><div className="section-kicker lime">06 / MEMBER WORDS</div><h2>Progress feels<br /><span>better together.</span></h2><div className="review-card"><div className="stars">★★★★★</div><p>“The equipment is top class and the trainers are very supportive. I have seen a big change in my strength and confidence.”</p><div className="reviewer"><span>Q</span><div><strong>Qamar</strong><small>Member since 2023 · FCI X Roads</small></div></div></div><div className="review-mini"><span>Z</span><p>“Best gym in Ramagundam. Clean, motivating and the coaches always push you the right way.”<strong>Zaki <small>Long-term member</small></strong></p></div></div><div className="trial-card" id="trial"><div className="trial-top"><div className="section-kicker">07 / YOUR FIRST STEP</div><span className="trial-number">07</span></div><h2>Try the Trufit<br /><span>feeling free.</span></h2><p>Tell us where you want to start. We&apos;ll set up your first session on WhatsApp.</p><form onSubmit={submitTrial} data-testid="free-trial-form"><label>Name<input required value={trial.name} onChange={(e) => setTrial({ ...trial, name: e.target.value })} placeholder="Your full name" data-testid="trial-name-input" /></label><label>Phone<input required type="tel" value={trial.phone} onChange={(e) => setTrial({ ...trial, phone: e.target.value })} placeholder="10-digit mobile number" data-testid="trial-phone-input" /></label><div className="form-row"><label>Branch<select value={trial.branch} onChange={(e) => setTrial({ ...trial, branch: e.target.value })} data-testid="trial-branch-select"><option>FCI X Roads</option><option>Laxmi Nagar</option></select></label><label>Goal<select value={trial.goal} onChange={(e) => setTrial({ ...trial, goal: e.target.value })} data-testid="trial-goal-select"><option>Muscle Gain</option><option>Weight Loss</option><option>CrossFit</option><option>General Fitness</option></select></label></div><div className="time-pills"><span>Preferred time</span>{["Morning", "Evening"].map((time) => <button type="button" className={trial.time === time ? "selected" : ""} onClick={() => setTrial({ ...trial, time })} key={time} data-testid={`trial-time-${time.toLowerCase()}`}>{time}</button>)}</div><button className="button button-lime full-button" type="submit" data-testid="trial-submit-button">Book My Free Trial <MessageCircle size={17} /></button></form></div></section>
+      <section className="review-trial section-wrap" id="reviews">
+        <div className="reviews-col">
+          <div className="section-kicker lime">06 / MEMBER WORDS</div>
+          <h2>Progress feels<br /><span>better together.</span></h2>
+          <div className="review-card" style={{ marginBottom: "20px" }}>
+            <div className="stars">★★★★★</div>
+            <p>“Excellent professional trainers with a truly women-friendly and family-friendly environment where parents, spouses, and children can all work out together. Custom training packages tailored to our requirements and refreshing outdoor gym activities make Trufit stand out!”</p>
+            <div className="reviewer"><span>F</span><div><strong>Family Member</strong><small>Verified Google Review · Ramagundam</small></div></div>
+          </div>
+          <div className="review-mini"><span>Q</span><p>“The equipment is top class and the trainers are very supportive. I have seen a big change in my strength and confidence.”<strong>Qamar <small>Member since 2023 · FCI X Roads</small></strong></p></div>
+          <div className="review-mini"><span>Z</span><p>“Best gym in Ramagundam. Clean, motivating and the coaches always push you the right way.”<strong>Zaki <small>Long-term member</small></strong></p></div>
+        </div>
+        <div className="trial-card" id="trial">
+          <div className="trial-top"><div className="section-kicker">07 / YOUR FIRST STEP</div><span className="trial-number">07</span></div>
+          <h2>Try the Trufit<br /><span>feeling free.</span></h2>
+          <p>Tell us where you want to start. We&apos;ll set up your first session on WhatsApp.</p>
+          <form onSubmit={submitTrial}>
+            <label>Name<input required value={trial.name} onChange={(e) => setTrial({ ...trial, name: e.target.value })} placeholder="Your full name" /></label>
+            <label>Phone<input required type="tel" value={trial.phone} onChange={(e) => setTrial({ ...trial, phone: e.target.value })} placeholder="10-digit mobile number" /></label>
+            <div className="form-row">
+              <label>Branch<select value={trial.branch} onChange={(e) => setTrial({ ...trial, branch: e.target.value })}><option>FCI X Roads</option><option>Laxmi Nagar</option></select></label>
+              <label>Goal<select value={trial.goal} onChange={(e) => setTrial({ ...trial, goal: e.target.value })}><option>Muscle Gain</option><option>Weight Loss</option><option>Family Fitness</option><option>CrossFit</option><option>General Fitness</option></select></label>
+            </div>
+            <div className="time-pills">
+              <span>Preferred time</span>
+              {["Morning", "Evening"].map((time) => (
+                <button type="button" className={trial.time === time ? "selected" : ""} onClick={() => setTrial({ ...trial, time })} key={time}>{time}</button>
+              ))}
+            </div>
+            <button className="button button-lime full-button" type="submit">Enquire on WhatsApp <MessageCircle size={17} /></button>
+          </form>
+        </div>
+      </section>
     </main>
+    <footer className="site-footer">
+      <div className="section-wrap footer-main">
+        <div className="footer-brand">
+          <a className="brand" href="#top"><span className="brand-mark">T</span><span>TRUFIT <em>GYM</em><small>A COMPLETE FITNESS CENTER</small></span></a>
+          <p>Train hard. Fuel smart.<br />Ramagundam, Telangana.</p>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="footer-social"><Instagram size={16} /> @imshakku <ArrowUpRight size={14} /></a>
+        </div>
+        <div><h4>Explore</h4><a href="#programs">Programs</a><a href="#store">Supplement Store</a><a href="#memberships">Memberships</a><a href="#reviews">Reviews</a></div>
+        <div><h4>Branches</h4><p>FCI X Roads<br /><span>+91 63030 40951</span></p><p>Laxmi Nagar<br /><span>+91 63030 40951</span></p></div>
+        <div><h4>Open daily</h4><p>Mon—Sat<br /><span>5:00—10:00 AM<br />5:00—9:30 PM</span></p><p>Sunday<br /><span>5:00—10:00 AM</span></p></div>
+      </div>
+      <div className="section-wrap footer-bottom"><span>© 2026 Trufit Gym — Founded by Mohammad Abdul Shakeel.</span><span>100% Authentic Supplements · Ramagundam, Telangana</span></div>
+    </footer>
 
-    <footer className="site-footer"><div className="section-wrap footer-main"><div className="footer-brand"><a className="brand" href="#top" data-testid="footer-brand"><span className="brand-mark">T</span><span>TRUFIT <em>GYM</em><small>A COMPLETE FITNESS CENTER</small></span></a><p>Train hard. Fuel smart.<br />Ramagundam, Telangana.</p><a href="https://www.instagram.com/imshakku/" target="_blank" rel="noreferrer" className="footer-social" data-testid="founder-instagram-link"><Instagram size={16} /> @imshakku <ArrowUpRight size={14} /></a></div><div><h4>Explore</h4><a href="#programs" data-testid="footer-programs-link">Programs</a><a href="#store" data-testid="footer-store-link">Supplement Store</a><a href="#memberships" data-testid="footer-memberships-link">Memberships</a><a href="#reviews" data-testid="footer-reviews-link">Reviews</a></div><div><h4>Branches</h4><p>FCI X Roads<br /><span>+91 63030 40951</span></p><p>Laxmi Nagar<br /><span>+91 63030 40951</span></p></div><div><h4>Open daily</h4><p>Mon—Sat<br /><span>5:00—10:00 AM<br />5:00—9:30 PM</span></p><p>Sunday<br /><span>5:00—10:00 AM</span></p></div></div><div className="section-wrap footer-bottom"><span>© 2026 Trufit Gym — Founded by Mohammad Abdul Shakeel.</span><span>100% Authentic Supplements · Ramagundam, Telangana</span></div></footer>
-
-    <div className="mobile-bottom"><button onClick={() => scrollTo("trial")} data-testid="mobile-free-trial-button"><Zap size={17} /> Free Trial</button><button onClick={() => scrollTo("store")} data-testid="mobile-shop-button"><ShoppingBag size={17} /> Shop Supplements</button></div>
-    {showDirections && <div className="modal-backdrop" onClick={() => setShowDirections(null)}><div className="direction-modal" onClick={(e) => e.stopPropagation()} data-testid="directions-modal"><button className="modal-close" onClick={() => setShowDirections(null)} data-testid="directions-modal-close"><X /></button><span className="section-kicker lime">GET THERE</span><h3>{showDirections === "fci" ? "FCI X Roads" : "Laxmi Nagar"}</h3><p>Open Google Maps for directions to the {showDirections === "fci" ? "flagship" : "Godavarikhani"} branch.</p><a className="button button-lime" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(showDirections === "fci" ? "TRUFIT GYM FCI X Roads Ramagundam" : "TRUFIT GYM Laxmi Nagar Godavarikhani")}`} target="_blank" rel="noreferrer" data-testid="open-maps-button">Open Google Maps <ArrowUpRight size={17} /></a></div></div>}
-    {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(e) => e.stopPropagation()} data-testid="cart-drawer"><div className="drawer-head"><div><span className="section-kicker lime">YOUR BAG</span><h3>Ready to fuel up?</h3></div><button onClick={() => setCartOpen(false)} data-testid="close-cart-button"><X /></button></div>{cart.length === 0 ? <div className="empty-cart"><ShoppingBag size={36} /><p>Your bag is waiting.<br />Pick your fuel from the rack.</p><button className="button button-lime" onClick={() => { setCartOpen(false); scrollTo("store"); }} data-testid="empty-cart-shop-button">Browse store</button></div> : <><div className="cart-items">{cart.map((item) => <div className="cart-item" key={item.key}><div><strong>{item.name}</strong><small>{item.flavor} · {item.size}</small></div><div className="qty-controls"><button onClick={() => updateQty(item.key, -1)} data-testid={`decrease-${item.id}`}><Minus size={13} /></button><span>{item.qty}</span><button onClick={() => updateQty(item.key, 1)} data-testid={`increase-${item.id}`}><Plus size={13} /></button></div><b>₹{item.price * item.qty}</b></div>)}</div><div className="checkout"><label>Pickup / delivery<select value={fulfillment} onChange={(e) => setFulfillment(e.target.value)} data-testid="cart-fulfillment-select"><option>Gym Pickup — FCI X Roads</option><option>Gym Pickup — Laxmi Nagar</option><option>Local Ramagundam Delivery</option></select></label><div className="total-row"><span>Estimated total</span><strong>₹{cartTotal.toLocaleString("en-IN")}</strong></div><button className="button button-lime full-button" onClick={orderCart} data-testid="whatsapp-order-button">Place Order on WhatsApp <MessageCircle size={17} /></button><small className="checkout-note">We&apos;ll confirm availability, authenticity and final price on WhatsApp.</small></div></>}</aside></div>}
+    <div className="mobile-bottom"><button onClick={() => scrollTo("trial")}><Zap size={17} /> Free Trial</button><button onClick={() => scrollTo("store")}><ShoppingBag size={17} /> Shop Supplements</button></div>
+    {showDirections && <div className="modal-backdrop" onClick={() => setShowDirections(null)}><div className="direction-modal" onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setShowDirections(null)}><X /></button><span className="section-kicker lime">GET THERE</span><h3>{showDirections === "fci" ? "FCI X Roads" : "Laxmi Nagar"}</h3><p>Open Google Maps for directions to the {showDirections === "fci" ? "main" : "Godavarikhani"} branch.</p><a className="button button-lime" href={`https://google.com{encodeURIComponent(showDirections === "fci" ? "TRUFIT GYM FCI X Roads Ramagundam" : "TRUFIT GYM Laxmi Nagar Godavarikhani")}`} target="_blank" rel="noreferrer">Open Google Maps <ArrowUpRight size={17} /></a></div></div>}
+    {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(e) => e.stopPropagation()}><div className="drawer-head"><div><span className="section-kicker lime">YOUR BAG</span><h3>Ready to fuel up?</h3></div><button onClick={() => setCartOpen(false)}><X /></button></div>{cart.length === 0 ? <div className="empty-cart"><ShoppingBag size={36} /><p>Your bag is waiting.<br />Pick your fuel from the rack.</p><button className="button button-lime" onClick={() => { setCartOpen(false); scrollTo("store"); }}>Browse store</button></div> : <><div className="cart-items">{cart.map((item) => <div className="cart-item" key={item.key}><div><strong>{item.name}</strong><small>{item.flavor} · {item.size}</small></div><div className="qty-controls"><button onClick={() => updateQty(item.key, -1)}><Minus size={13} /></button><span>{item.qty}</span><button onClick={() => updateQty(item.key, 1)}><Plus size={13} /></button></div><b>₹{item.price * item.qty}</b></div>)}</div><div className="checkout"><label>Pickup / delivery<select value={fulfillment} onChange={(e) => setFulfillment(e.target.value)}><option>Gym Pickup — FCI X Roads</option><option>Gym Pickup — Laxmi Nagar</option><option>Local Ramagundam Delivery</option></select></label><div className="total-row"><span>Estimated total</span><strong>₹{cartTotal.toLocaleString("en-IN")}</strong></div><button className="button button-lime full-button" onClick={orderCart}>Place Order on WhatsApp <MessageCircle size={17} /></button><small className="checkout-note">We&apos;ll confirm availability, authenticity and final price on WhatsApp.</small></div></>}</aside></div>}
   </div>;
 }
 
-function Branch({ number, name, tag, image, address, instagram, onDirections }) { return <article className="branch-card"><div className="branch-image"><div className="branch-image-bg" style={{ backgroundImage: `linear-gradient(140deg,rgba(11,13,16,.2),rgba(11,13,16,.78)),url(${image})` }} /><span className="branch-num">{number}</span><span className="branch-tag">{tag}</span></div><div className="branch-content"><h3>{name}</h3><p className="address"><MapPin size={15} />{address}</p><p className="hours"><Clock3 size={15} /> Mon–Sat: 5:00–10:00 AM & 5:00–9:30 PM<br /><span>Sunday: 5:00–10:00 AM · Same timings for all</span></p><div className="branch-social"><Instagram size={15} /> {instagram}</div><div className="card-actions"><a className="button button-dark" href={wa()} target="_blank" rel="noreferrer" data-testid={`whatsapp-${number}-button`}><MessageCircle size={15} /> WhatsApp</a><button className="button button-outline" onClick={onDirections} data-testid={`directions-${number}-button`}>Directions <ArrowUpRight size={15} /></button></div></div></article>; }
-function ProductCard({ product, onAdd }) { const [flavor, setFlavor] = useState(product.colors[0]); const sizes = product.id === "whey" ? ["1kg", "2kg"] : product.id === "muesli" ? ["750g", "1kg"] : product.id === "peanut" ? ["500g", "1kg"] : ["Standard"]; const [size, setSize] = useState(sizes[0]); return <article className="product-card" data-testid={`product-card-${product.id}`}><div className="product-image"><img src={product.image} alt={product.name} /><span>{product.badge}</span><button className="quick-add" onClick={() => onAdd(product, flavor, size)} data-testid={`quick-add-${product.id}`}><Plus size={18} /></button></div><div className="product-body"><h3>{product.name}</h3><p>{product.detail}</p><div className="product-options">{product.colors.slice(0, 4).map((color) => <button className={flavor === color ? "selected" : ""} onClick={() => setFlavor(color)} key={color} data-testid={`${product.id}-flavor-${color.toLowerCase().replaceAll(" ", "-")}`}>{color}</button>)}{product.colors.length > 4 && <select value={flavor} onChange={(e) => setFlavor(e.target.value)} data-testid={`${product.id}-flavor-select`}>{product.colors.map((color) => <option key={color}>{color}</option>)}</select>}<select value={size} onChange={(e) => setSize(e.target.value)} data-testid={`${product.id}-size-select`}>{sizes.map((item) => <option key={item}>{item}</option>)}</select></div><div className="product-bottom"><div><strong>₹{product.price.toLocaleString("en-IN")}</strong><small>sample price · ask at desk</small></div><button className="button button-lime add-product" onClick={() => onAdd(product, flavor, size)} data-testid={`add-${product.id}-button`}>Add to bag <Plus size={15} /></button></div></div></article>; }
-function Plan({ title, duration, price, note, popular }) { return <article className={popular ? "plan-card popular" : "plan-card"}>{popular && <span className="popular-tag">MOST POPULAR</span>}<span className="plan-duration">{duration}</span><h3>{title}</h3><strong className="plan-price">{price}</strong><p>{note}</p><a className="button button-outline" href={wa()} target="_blank" rel="noreferrer" data-testid={`enquire-${title.toLowerCase()}-button`}>Enquire on WhatsApp <ArrowUpRight size={15} /></a></article>; }
-function Media({ src, label }) { return <a className="media-tile" href="https://www.instagram.com/trufitgym2023/" target="_blank" rel="noreferrer" data-testid={`media-${label.split(" ")[1].toLowerCase()}-link`}><img src={src} alt="Trufit Gym community" /><span>{label}</span></a>; }
+function Branch({ number, name, tag, image, address, instagram, onDirections }) {
+  return (
+    <article className="branch-card">
+      <div className="branch-image"><div className="branch-image-bg" style={{ backgroundImage: `linear-gradient(140deg,rgba(11,13,16,.2),rgba(11,13,16,.78)),url(${image})` }} /><span className="branch-num">{number}</span><span className="branch-tag">{tag}</span></div>
+      <div className="branch-content">
+        <h3>{name}</h3>
+        <p className="address"><MapPin size={15} />{address}</p>
+        <p className="hours"><Clock3 size={15} /> Mon–Sat: 5:00–10:00 AM &amp; 5:00–9:30 PM<br /><span>Sunday: 5:00–10:00 AM · Same timings for all</span></p>
+        <div className="branch-social"><Instagram size={15} /> {instagram}</div>
+        <div className="card-actions">
+          <a className="button button-dark" href={wa(`Hello TRUFIT GYM Team! 👋 I visited your website and would like to enquire about memberships at the ${name} branch. Please share your available time to connect.`)} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a>
+          <button className="button button-outline" onClick={onDirections}>Directions <ArrowUpRight size={15} /></button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ProductCard({ product, onAdd }) {
+  const [flavor, setFlavor] = useState(product.colors[0]);
+  const sizes = product.id === "whey" ? ["1kg", "2kg"] : product.id === "muesli" ? ["750g", "1kg"] : product.id === "peanut" ? ["500g", "1kg"] : ["Standard"];
+  const [size, setSize] = useState(sizes[0]);
+  return (
+    <article className="product-card">
+      <div className="product-image"><img src={product.image} alt={product.name} /><span>{product.badge}</span><button className="quick-add" onClick={() => onAdd(product, flavor, size)}><Plus size={18} /></button></div>
+      <div className="product-body">
+        <h3>{product.name}</h3>
+        <p>{product.detail}</p>
+        <div className="product-options">
+          {product.colors.slice(0, 4).map((color) => <button className={flavor === color ? "selected" : ""} onClick={() => setFlavor(color)} key={color}>{color}</button>)}
+          {product.colors.length > 4 && <select value={flavor} onChange={(e) => setFlavor(e.target.value)}>{product.colors.map((color) => <option key={color}>{color}</option>)}</select>}
+          <select value={size} onChange={(e) => setSize(e.target.value)}>{sizes.map((item) => <option key={item}>{item}</option>)}</select>
+        </div>
+        <div className="product-bottom">
+          <div><strong>₹{product.price.toLocaleString("en-IN")}</strong><small>sample price · ask at desk</small></div>
+          <button className="button button-lime add-product" onClick={() => onAdd(product, flavor, size)}>Add to bag <Plus size={15} /></button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Plan({ title, duration, price, note, popular }) {
+  return (
+    <article className={popular ? "plan-card popular" : "plan-card"}>
+      {popular && <span className="popular-tag">MOST POPULAR</span>}
+      <span className="plan-duration">{duration}</span>
+      <h3>{title}</h3>
+      <strong className="plan-price">{price}</strong>
+      <p>{note}</p>
+      <a className="button button-outline" href={wa(`Hello TRUFIT GYM Team! 👋 I visited your website and would like to enquire about the ${duration} ${title} Plan. Please share your available time to connect.`)} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight size={15} /></a>
+    </article>
+  );
+}
 
 export default App;
