@@ -7,6 +7,7 @@ const WAVE = String.fromCodePoint(0x1F44B);
 const GENERAL_WA_MESSAGE = `Hello TRUFIT GYM! ${WAVE} I would like to know more about your gym, memberships, programs, and supplements. Please share your available time for a quick call or visit.`;
 const wa = (message = GENERAL_WA_MESSAGE) => `https://whatsapp.com{WA}&text=${encodeURIComponent(message)}`;
 
+
 const media = {
   branchLogo: "/trufit%20gym%20fcx%20photos/logo.jpg.jpg",
   branchOneAdd: "/trufit%20gym%20fcx%20photos/b1_1.jpg.jpeg",
@@ -105,7 +106,7 @@ const submitTrial = (event) => {
   event.preventDefault();
   window.open(
     wa(
-      `Hello TRUFIT GYM! ${WAVE}\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\n\n• *Name:* ${trial.name}\n• *Phone:* ${trial.phone}\n• *Branch:* ${trial.branch}\n• *Goal:* ${trial.goal}\n• *Preferred Time:* ${trial.time}\n.\nPlease share your available time for a quick call or visit. Thank you!`
+      `Hello TRUFIT GYM! ${WAVE}\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\n\n• *Name:* ${trial.name}\n• *Phone:* ${trial.phone}\n• *Branch:* ${trial.branch}\n• *Goal:* ${trial.goal}\n• *Preferred Time:* ${trial.time}\n\nPlease share your available time for a quick call or visit. Thank you!`
     ),
     "_blank"
   );
