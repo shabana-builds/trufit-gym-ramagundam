@@ -4,8 +4,8 @@ import { ArrowUpRight, ChevronDown, ChevronRight, Clock3, Dumbbell, Instagram, M
 
 const WA = "916303040951";
 const WAVE = String.fromCodePoint(0x1F44B);
-const GENERAL_WA_MESSAGE = `Hello TRUFIT GYM! ${WAVE} I would like to know more about your gym, memberships, programs, and supplements. Please share your available time for a quick call or visit.`;
-const wa = (message = GENERAL_WA_MESSAGE) => `https://whatsapp.com{WA}&text=${encodeURIComponent(message)}`;
+const GENERAL_WA_MESSAGE = "Hi TRUFIT GYM! I would like to know more about your gym, memberships, programs, and supplements.";
+const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
 
 
 const media = {
