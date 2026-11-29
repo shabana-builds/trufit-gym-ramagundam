@@ -166,6 +166,30 @@ function App() {
           </div>
         </div>
       </section>
+          <section className="store-section" id="store">
+        <div className="section-wrap">
+          <div className="section-kicker lime">02 / TRUFIT NUTRITION</div>
+          <div className="section-heading store-heading">
+            <div><h2>Fuel the work.<br /><span>Trust the source.</span></h2></div>
+            <p>100% authentic supplements, handpicked for your goals. Choose your flavour, add to bag, and order straight from the gym.</p>
+          </div>
+          <div className="store-toolbar">
+            <div className="filter-tabs">
+              {["All Products", "Whey & Mass Gainers", "Protein Oats & Muesli", "Peanut Butter", "Pre-Workout & Creatine"].map((item) => (
+                <button className={category === item ? "active" : ""} onClick={() => setCategory(item)} key={item}>{item}</button>
+              ))}
+            </div>
+            <button className="cart-pill" onClick={() => setCartOpen(true)}>
+              <ShoppingBag size={16} /> Bag <b>{cartCount}</b>
+            </button>
+          </div>
+          <div className="product-grid">
+            {filtered.map((product) => (
+              <ProductCard key={product.id} product={product} onAdd={addToCart} />
+            ))}
+          </div>
+        </div>
+      </section>
 
     <section className="social-section section-wrap">
         <div className="section-kicker">05 / THE TRUFIT COMMUNITY</div>
