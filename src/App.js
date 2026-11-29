@@ -3,7 +3,7 @@ import "./App.css";
 import { ArrowUpRight, ChevronDown, ChevronRight, Clock3, Dumbbell, Instagram, MapPin, Menu, MessageCircle, Minus, Plus, ShoppingBag, Star, X, Zap } from "lucide-react";
 
 const WA = "916303040951";
-const GENERAL_WA_MESSAGE = "Hi TRUFIT GYM! I would like to know more about your gym, memberships, programs, and supplements.";
+const GENERAL_WA_MESSAGE = "Hello TRUFIT GYM! \uD83D\uDC4B I would like to know more about your gym, memberships, programs, and supplements. Please share your available time to connect.";
 const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
 const media = {
   branchLogo: "/trufit%20gym%20fcx%20photos/logo.jpg.jpg",
@@ -16,11 +16,11 @@ const media = {
   branchOneOutdoorWorkout: "/trufit%20gym%20fcx%20photos/b1_7.jpg.jpeg",
   branchOneAward1: "/trufit%20gym%20fcx%20photos/b1_8.jpg.jpeg",
   branchOneAward2: "/trufit%20gym%20fcx%20photos/b1_9.jpg.jpeg",
-  branchTwoGym1: "/trufit%20gym%20lakshminagar%20photos/b2_1.jpg.jpg",
-  branchTwoGym2: "/trufit%20gym%20lakshminagar%20photos/b2_2.jpg.jpg",
+  branchTwoGym1: "/trufit%20gym%20lakshminagar%20photos/b2_1.jpg.jpeg",
+  branchTwoGym2: "/trufit%20gym%20lakshminagar%20photos/b2_2.jpg.jpeg",
   branchTwoGym3: "/trufit%20gym%20lakshminagar%20photos/b2_3.jpg.jpeg",
-  branchTwoGym4: "/trufit%20gym%20lakshminagar%20photos/b2_4.jpg.jpg",
-  branchTwoGym5: "/trufit%20gym%20lakshminagar%20photos/b2_5.jpg.jpg",
+  branchTwoGym4: "/trufit%20gym%20lakshminagar%20photos/b2_4.jpg.jpeg",
+  branchTwoGym5: "/trufit%20gym%20lakshminagar%20photos/b2_5.jpg.jpeg",
   videos: [
     { src: "https://files.catbox.moe/ip1j38.mp4", label: "01 / DR. ARCHANA (NTPC)", caption: "Health & lifestyle insights at Trufit" },
     { src: "https://files.catbox.moe/issyjb.mp4", label: "02 / STRENGTH COACHING", caption: "Guided coaching & progressive strength" },
@@ -130,7 +130,7 @@ function App() {
           <div className="hero-proof"><div className="avatar-stack"><span>Q</span><span>Z</span><span>R</span><span>+</span></div><div><strong>Trusted by 500+ members</strong><small>Women-friendly &amp; family-friendly fitness community</small></div></div>
         </div>
         <div className="hero-visual">
-          <div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url(${media.branchLogo})`, filter: "none" }} />
+          <div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url("${media.branchLogo}")`, filter: "none" }} />
           <div className="hero-image-label"><span>01</span><div><strong>Built in Ramagundam.</strong><small>Strength is a local thing.</small></div></div>
           <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
         </div>
@@ -239,7 +239,7 @@ function App() {
 function Branch({ number, name, tag, image, address, instagram, onDirections }) {
   return (
     <article className="branch-card">
-      <div className="branch-image"><div className="branch-image-bg" style={{ backgroundImage: `linear-gradient(140deg,rgba(11,13,16,.2),rgba(11,13,16,.78)),url(${image})`,filter: "none" }} /><span className="branch-num">{number}</span><span className="branch-tag">{tag}</span></div>
+      <div className="branch-image"><div className="branch-image-bg" style={{ backgroundImage: `linear-gradient(140deg,rgba(11,13,16,.2),rgba(11,13,16,.78)),url('${image}')`,filter: "none" }} /><span className="branch-num">{number}</span><span className="branch-tag">{tag}</span></div>
       <div className="branch-content">
         <h3>{name}</h3>
         <p className="address"><MapPin size={15} />{address}</p>
@@ -286,7 +286,7 @@ function Plan({ title, duration, price, note, popular }) {
       <h3>{title}</h3>
       <strong className="plan-price">{price}</strong>
       <p>{note}</p>
-      <a className="button button-outline" href={wa(`Hello TRUFIT GYM Team! 👋 I visited your website and would like to enquire about the ${duration} ${title} Plan. Please share your available time to connect.`)} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight size={15} /></a>
+      <a className="button button-outline" href={wa(`Hello TRUFIT GYM Team! \uD83D\uDC4B I visited your website and would like to enquire about the ${duration} ${title} Plan. Please share your available time to connect.`)} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight size={15} /></a>
     </article>
   );
 }
