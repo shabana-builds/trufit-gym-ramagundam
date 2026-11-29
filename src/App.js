@@ -241,7 +241,7 @@ function App() {
           <span className="section-kicker lime">GET THERE</span>
           <h3>{showDirections === "fci" ? "FCI X Roads" : "Laxmi Nagar"}</h3>
           <p>Open Google Maps for directions to the {showDirections === "fci" ? "main" : "Godavarikhani"} branch.</p>
-          <a
+    <a
             className="button button-lime"
             href={
               showDirections === "fci"
@@ -256,6 +256,8 @@ function App() {
         </div>
       </div>
     )}
+  </div>;
+}
 
 
 function Branch({ number, name, tag, image, address, instagram, onDirections }) {
