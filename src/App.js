@@ -6,6 +6,7 @@ const WA = "916303040951";
 const GENERAL_WA_MESSAGE = "Hi TRUFIT GYM! I would like to know more about your gym, memberships, programs, and supplements.";
 const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
 const media = {
+  branchLogo: "https://i.ibb.co/1BSy8Jn/trufit-gym-logo.avif",
   branchOneAdd: "https://i.ibb.co/hF34zrB1/b1-1-jpg.jpg",
   branchOneInsideView1: "https://i.ibb.co/prfVzF36/b1-2-jpg.jpg",
   branchOneInsideView2: "https://i.ibb.co/1pgnPgg/b1-3-jpg.jpg",
@@ -100,7 +101,7 @@ function App() {
           <div className="hero-proof"><div className="avatar-stack"><span>Q</span><span>Z</span><span>R</span><span>+</span></div><div><strong>Trusted by 500+ members</strong><small>Women-friendly &amp; family-friendly fitness community</small></div></div>
         </div>
         <div className="hero-visual">
-          <div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url(${media.branchOneInsideView1})` }} />
+          <div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url(${media.branchLogo})` }} />
           <div className="hero-image-label"><span>01</span><div><strong>Built in Ramagundam.</strong><small>Strength is a local thing.</small></div></div>
           <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
         </div>
