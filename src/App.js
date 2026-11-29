@@ -30,6 +30,28 @@ const media = {
   ],
 };
 
+const branchGalleries = {
+  fci: [
+    { url: media.branchLogo, title: "Trufit Gym - Logo" },
+    { url: media.branchOneAdd, title: "Trufit Gym — FCI X Roads" },
+    { url: media.branchOneInsideView1, title: "Modern Strength Floor" },
+    { url: media.branchOneInsideView2, title: "Biceps & Free Weights Zone" },
+    { url: media.branchOneExterior, title: "FCI X Roads Building Exterior" },
+    { url: media.branchOneGympic, title: "Trufit Team & Trainers" },
+    { url: media.branchOneOutdoor, title: "Open-Air Rooftop Turf" },
+    { url: media.branchOneOutdoorWorkout, title: "Morning Group Conditioning" },
+    { url: media.branchOneAward1, title: "WPC & WPSO India Champions" },
+    { url: media.branchOneAward2, title: "WPC National Powerlifting Bronze" },
+  ],
+  laxmi: [
+    { url: media.branchTwoGym1, title: "Laxmi Nagar — Main Gym Floor" },
+    { url: media.branchTwoGym2, title: "Laxmi Nagar — Cardio & Strength" },
+    { url: media.branchTwoGym3, title: "Laxmi Nagar — Free Weights" },
+    { url: media.branchTwoGym4, title: "Laxmi Nagar — Training Zone" },
+    { url: media.branchTwoGym5, title: "Laxmi Nagar — Equipment" },
+  ],
+};
+
 
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
@@ -56,6 +78,7 @@ function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [fulfillment, setFulfillment] = useState("Gym Pickup — FCI X Roads");
   const [category, setCategory] = useState("All Products");
+  const [activeGallery, setActiveGallery] = useState("fci");
   const [cart, setCart] = useState([]);
   const [trial, setTrial] = useState({ name: "", phone: "", branch: "FCI X Roads", goal: "Muscle Gain", time: "Morning" });
   const [showDirections, setShowDirections] = useState(null);
