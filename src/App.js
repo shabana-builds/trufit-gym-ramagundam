@@ -3,8 +3,9 @@ import "./App.css";
 import { ArrowUpRight, ChevronDown, ChevronRight, Clock3, Dumbbell, Instagram, MapPin, Menu, MessageCircle, Minus, Plus, ShoppingBag, Star, X, Zap } from "lucide-react";
 
 const WA = "916303040951";
-const GENERAL_WA_MESSAGE = "Hello TRUFIT GYM! \uD83D\uDC4B I would like to know more about your gym, memberships, programs, and supplements. Please share your available time to connect.";
-const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
+const WAVE = String.fromCodePoint(0x1F44B);
+const GENERAL_WA_MESSAGE = `Hello TRUFIT GYM! ${WAVE} I would like to know more about your gym, memberships, programs, and supplements.Please share your available time for a quick call or visit.`;
+const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me{WA}?text=${encodeURIComponent(message)}`;
 const media = {
   branchLogo: "/trufit%20gym%20fcx%20photos/logo.jpg.jpg",
   branchOneAdd: "/trufit%20gym%20fcx%20photos/b1_1.jpg.jpeg",
@@ -99,16 +100,15 @@ function App() {
     const lines = cart.map((item) => `• ${item.name} (${item.flavor}, ${item.size}) × ${item.qty} — ₹${item.price * item.qty}`).join("\n");
     window.open(wa(`Hi TRUFIT GYM! I'd like to order:\n${lines}\n\nEstimated total: ₹${cartTotal}\nPickup / delivery: ${fulfillment}\nName: \nPhone: `), "_blank");
   };
- const submitTrial = (event) => {
+const submitTrial = (event) => {
   event.preventDefault();
   window.open(
     wa(
-      `Hello TRUFIT GYM! \uD83D\uDC4B\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\n\n• *Name:* ${trial.name}\n• *Phone:* ${trial.phone}\n• *Branch:* ${trial.branch}\n• *Goal:* ${trial.goal}\n• *Preferred Time:* ${trial.time}\n\nPlease share your available time for a quick call or visit. Thank you!`
+      `Hello TRUFIT GYM! ${WAVE}\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\n\n• *Name:* ${trial.name}\n• *Phone:* ${trial.phone}\n• *Branch:* ${trial.branch}\n• *Goal:* ${trial.goal}\n• *Preferred Time:* ${trial.time}\n.\nPlease share your available time for a quick call or visit. Thank you!`
     ),
     "_blank"
   );
 };
-
 
   return <div className="site-shell">
     <div className="top-strip"><span><span className="live-dot" /> Ramagundam&apos;s highest-rated fitness center</span><span className="top-note">4.9★ from 117+ Google & Justdial reviews</span></div>
@@ -240,20 +240,38 @@ function App() {
 function Branch({ number, name, tag, image, address, instagram, onDirections }) {
   return (
     <article className="branch-card">
-      <div className="branch-image"><div className="branch-image-bg" style={{ backgroundImage: `linear-gradient(140deg,rgba(11,13,16,.2),rgba(11,13,16,.78)),url('${image}')`,filter: "none" }} /><span className="branch-num">{number}</span><span className="branch-tag">{tag}</span></div>
+      <div className="branch-image">
+        <div
+          className="branch-image-bg"
+          style={{
+            backgroundImage: `linear-gradient(180deg, transparent 50%, rgba(11,13,16,.72)), url('${image}')`,
+            filter: "none",
+          }}
+        />
+        <span className="branch-num">{number}</span>
+        <span className="branch-tag">{tag}</span>
+      </div>
       <div className="branch-content">
         <h3>{name}</h3>
         <p className="address"><MapPin size={15} />{address}</p>
         <p className="hours"><Clock3 size={15} /> Mon–Sat: 5:00–10:00 AM &amp; 5:00–9:30 PM<br /><span>Sunday: 5:00–10:00 AM · Same timings for all</span></p>
         <div className="branch-social"><Instagram size={15} /> {instagram}</div>
         <div className="card-actions">
-          <a className="button button-dark" href={wa(`Hello TRUFIT GYM Team! \uD83D\uDC4B I visited your website and would like to enquire about memberships at the ${name} branch. Please share your available time to connect.`)} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a>
+          <a
+            className="button button-dark"
+            href={wa(`Hello TRUFIT GYM Team! ${WAVE} I visited your website and would like to enquire about memberships at the ${name} branch. Please share your available time for a quick call or visit.`)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <MessageCircle size={15} /> WhatsApp
+          </a>
           <button className="button button-outline" onClick={onDirections}>Directions <ArrowUpRight size={15} /></button>
         </div>
       </div>
     </article>
   );
 }
+
 
 function ProductCard({ product, onAdd }) {
   const [flavor, setFlavor] = useState(product.colors[0]);
@@ -287,7 +305,14 @@ function Plan({ title, duration, price, note, popular }) {
       <h3>{title}</h3>
       <strong className="plan-price">{price}</strong>
       <p>{note}</p>
-      <a className="button button-outline" href={wa(`Hello TRUFIT GYM Team! \uD83D\uDC4B I visited your website and would like to enquire about the ${duration} ${title} Plan. Please share your available time to connect.`)} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight size={15} /></a>
+      <a
+        className="button button-outline"
+        href={wa(`Hello TRUFIT GYM Team! ${WAVE} I visited your website and would like to enquire about the ${duration} ${title} Plan. Please share your available time for a quick call or visit.`)}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Enquire on WhatsApp <ArrowUpRight size={15} />
+      </a>
     </article>
   );
 }
