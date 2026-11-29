@@ -27,7 +27,7 @@ const media = {
     { src: "https://files.catbox.moe/issyjb.mp4", label: "02 / STRENGTH COACHING", caption: "Guided coaching & progressive strength" },
     { src: "https://files.catbox.moe/e1tzb7.mp4", label: "03 / COUPLE & FAMILY WORKOUTS", caption: "Partner mobility & open-air functional exercises on our rooftop turf" },
     { src: "https://files.catbox.moe/jsnf1a.mp4", label: "04 / ADV. PETTAM SRINIVAS (NTPC)", caption: "Morning sunlight, Vitamin D & daily fitness for all ages at Trufit" },
-    { src: "https://files.catbox.moe/dan250.mp4#t=2", label: "05 / CONSISTENCY & DISCIPLINE", caption: "Women-friendly & group outdoor conditioning sessions" },
+    { src: "https://files.catbox.moe/dan250.mp4#t=0.01", label: "05 / CONSISTENCY & DISCIPLINE", caption: "Women-friendly & group outdoor conditioning sessions" },
   ],
 };
 
