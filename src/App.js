@@ -130,7 +130,8 @@ function App() {
           <div className="hero-proof"><div className="avatar-stack"><span>Q</span><span>Z</span><span>R</span><span>+</span></div><div><strong>Trusted by 500+ members</strong><small>Women-friendly &amp; family-friendly fitness community</small></div></div>
         </div>
         <div className="hero-visual">
-          <div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url("https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=1100&q=85")`, filter: "none" }} />
+          <div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url("https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=1100&q=85")`, backgroundSize: "cover",
+            backgroundPosition: "center top",filter: "none" }} />
           <div className="hero-image-label"><span>01</span><div><strong>Built in Ramagundam.</strong><small>Strength is a local thing.</small></div></div>
           <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
         </div>
