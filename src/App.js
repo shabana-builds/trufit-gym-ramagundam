@@ -4,9 +4,7 @@ import { ArrowUpRight, ChevronDown, ChevronRight, Clock3, Dumbbell, Instagram, M
 
 const WA = "916303040951";
 const GENERAL_WA_MESSAGE = "Hello TRUFIT GYM Team! I visited your official website and would like to book a Free Trial Session & enquire about membership packages. Please share your available time for a quick call or visit. Thank you!";
-const wa = (message = GENERAL_WA_MESSAGE) => "https://whatsapp.com" + encodeURIComponent(message) + "&type=phone_number&app_absent=0";
-
-
+const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me/${WA}?text=${encodeURIComponent(message)};
 
 const media = {
   branchLogo: "/trufit%20gym%20fcx%20photos/logo.jpg.jpg",
