@@ -380,12 +380,15 @@ function App() {
       <strong style={{ fontSize: "20px" }}>₹{cartTotal.toLocaleString("en-IN")}</strong>
     </div>
 
-    <button type="submit" className="button button-lime full-button">
-      Order on WhatsApp <MessageCircle size={17} />
-    </button>
-  </form>
-)}
-                
+<button type="submit" className="button button-lime full-button">
+              Order on WhatsApp <MessageCircle size={17} />
+            </button>
+          </form>
+        )}
+        </div>
+      </div>
+    )}
+
     {showDirections && (
       <div className="modal-backdrop" onClick={() => setShowDirections(null)} style={{ zIndex: 9999 }}>
         <div className="direction-modal" onClick={(e) => e.stopPropagation()}>
