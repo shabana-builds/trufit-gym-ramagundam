@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import "./App.css";
-import { ArrowUpRight, ChevronDown, ChevronRight, Clock3, Dumbbell, Instagram, MapPin, Menu, MessageCircle, Minus, Plus, ShoppingBag, Star, X, Zap } from "lucide-react";
+import { ArrowUpRight, Clock3, Instagram, MapPin, Menu, MessageCircle, Plus, ShoppingBag, X, Zap } from "lucide-react";
 
 const WA = "916303040951";
 const GENERAL_WA_MESSAGE = "Hello TRUFIT GYM Team! I visited your official website and would like to book a Free Trial Session & enquire about membership packages. Please share your available time for a quick call or visit. Thank you!";
-const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me/${WA}?text=${encodeURIComponent(message)}';
+const wa = (message = GENERAL_WA_MESSAGE) => `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
 
 const media = {
   branchLogo: "/trufit%20gym%20fcx%20photos/logo.jpg.jpg",
@@ -52,7 +52,6 @@ const branchGalleries = {
     { url: media.branchTwoGym5, title: "Laxmi Nagar — Equipment" },
   ],
 };
-
 
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
@@ -107,8 +106,6 @@ function App() {
     );
   };
 
-
-
   return <div className="site-shell">
     <div className="top-strip"><span><span className="live-dot" /> Ramagundam&apos;s highest-rated fitness center</span><span className="top-note">4.9★ from 117+ Google & Justdial reviews</span></div>
     <header className="site-header">
@@ -119,7 +116,7 @@ function App() {
       <div className="header-actions"><button className="cart-button" onClick={() => setCartOpen(true)} data-testid="header-cart-button"><ShoppingBag size={17} /><span className="cart-count">{cartCount}</span></button><a href={wa()} target="_blank" rel="noreferrer" className="button button-lime header-cta" data-testid="header-free-trial-button"><MessageCircle size={16} /> Book Free Trial</a><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} data-testid="mobile-menu-button">{menuOpen ? <X /> : <Menu />}</button></div>
     </header>
 
-   <main id="top">
+    <main id="top">
       <section className="hero section-wrap">
         <div className="hero-copy">
           <div className="eyebrow"><span>EST. 2023</span><i /> FOUNDED BY MOHAMMAD ABDUL SHAKEEL</div>
@@ -130,7 +127,7 @@ function App() {
         </div>
         <div className="hero-visual">
           <div className="hero-image" style={{ backgroundImage: `linear-gradient(0deg,rgba(11,13,16,.5),transparent 40%),url("https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=1100&q=85")`, backgroundSize: "cover",
-            backgroundPosition: "center top",filter: "none" }} />
+            backgroundPosition: "center top", filter: "none" }} />
           <div className="hero-image-label"><span>01</span><div><strong>Built in Ramagundam.</strong><small>Strength is a local thing.</small></div></div>
           <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
         </div>
@@ -160,7 +157,8 @@ function App() {
           </div>
         </div>
       </section>
-          <section className="store-section" id="store">
+
+      <section className="store-section" id="store">
         <div className="section-wrap">
           <div className="section-kicker lime">02 / TRUFIT NUTRITION</div>
           <div className="section-heading store-heading">
@@ -185,7 +183,7 @@ function App() {
         </div>
       </section>
 
-    <section className="social-section section-wrap">
+      <section className="social-section section-wrap">
         <div className="section-kicker">05 / THE TRUFIT COMMUNITY</div>
         <div className="social-heading">
           <h2>See the energy.<br /><span>Feel the difference.</span></h2>
@@ -194,9 +192,9 @@ function App() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "16px" }}>
           {media.videos.map((vid) => (
             <div key={vid.src} style={{ background: "var(--panel)", border: "1px solid #262d35", display: "flex", flexDirection: "column" }}>
-             <video controls preload="auto" playsInline style={{ width: "100%", height: "320px", objectFit: "cover", background: "#000" }}>
+              <video controls preload="auto" playsInline style={{ width: "100%", height: "320px", objectFit: "cover", background: "#000" }}>
                 <source src={vid.src} type="video/mp4" />
-             </video>
+              </video>
 
               <div style={{ padding: "14px" }}>
                 <span style={{ color: "var(--lime)", font: "9px 'DM Mono', monospace", display: "block", marginBottom: "6px" }}>{vid.label}</span>
@@ -241,6 +239,7 @@ function App() {
         </div>
       </section>
     </main>
+
     <footer className="site-footer">
       <div className="section-wrap footer-main">
         <div className="footer-brand">
@@ -256,7 +255,8 @@ function App() {
     </footer>
 
     <div className="mobile-bottom"><button onClick={() => scrollTo("trial")}><Zap size={17} /> Free Trial</button><button onClick={() => scrollTo("store")}><ShoppingBag size={17} /> Shop Supplements</button></div>
-       {showDirections && (
+
+    {showDirections && (
       <div className="modal-backdrop" onClick={() => setShowDirections(null)} style={{ zIndex: 9999 }}>
         <div className="direction-modal" onClick={(e) => e.stopPropagation()}>
           <button className="modal-close" onClick={() => setShowDirections(null)}><X /></button>
@@ -280,7 +280,6 @@ function App() {
     )}
   </div>;
 }
-
 
 function Branch({ number, name, tag, image, address, instagram }) {
   const mapsUrl =
@@ -329,7 +328,6 @@ function Branch({ number, name, tag, image, address, instagram }) {
   );
 }
 
-
 function ProductCard({ product, onAdd }) {
   const [flavor, setFlavor] = useState(product.colors[0]);
   const sizes = product.id === "whey" ? ["1kg", "2kg"] : product.id === "muesli" ? ["750g", "1kg"] : product.id === "peanut" ? ["500g", "1kg"] : ["Standard"];
@@ -364,7 +362,7 @@ function Plan({ title, duration, price, note, popular }) {
       <p>{note}</p>
       <a
         className="button button-outline"
-        href={wa(`Hello TRUFIT GYM Team! ${WAVE} I visited your website and would like to enquire about the ${duration} ${title} Plan. Please share your available time for a quick call or visit.`)}
+        href={wa(`Hello TRUFIT GYM Team! I visited your website and would like to enquire about the ${duration} ${title} Plan. Please share your available time for a quick call or visit.`)}
         target="_blank"
         rel="noreferrer"
       >
