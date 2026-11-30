@@ -96,21 +96,14 @@ function App() {
     setCartOpen(true);
   };
   const updateQty = (key, delta) => setCart((items) => items.map((item) => item.key === key ? { ...item, qty: Math.max(0, item.qty + delta) } : item).filter((item) => item.qty));
-    const orderCart = () => {
+  const orderCart = () => {
     const lines = cart.map((item) => `• ${item.name} (${item.flavor}, ${item.size}) × ${item.qty} — ₹${item.price * item.qty}`).join("\n");
     window.open(wa(`Hi TRUFIT GYM! I'd like to order:\n${lines}\n\nEstimated total: ₹${cartTotal}\nPickup / delivery: ${fulfillment}\nName: \nPhone: `), "_blank");
   };
-
   const submitTrial = (event) => {
     event.preventDefault();
-    window.open(
-      wa(
-        `Hello TRUFIT GYM Team!\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\n\n• *Name:* ${trial.name}\n• *Phone:* ${trial.phone}\n• *Branch:* ${trial.branch}\n• *Goal:* ${trial.goal}\n• *Preferred Time:* ${trial.time}\n.\nPlease share your available time for a quick call or visit. Thank you!`
-      ),
-      "_blank"
-    );
+    window.open(wa(`Hi TRUFIT GYM!\n\nI visited your official website and would like to book a *Free Trial Session* & enquire about membership packages.\n\n• *Name:* ${trial.name}\n• *Phone:* ${trial.phone}\n• *Branch:* ${trial.branch}\n• *Goal:* ${trial.goal}\n• *Preferred Time:* ${trial.time}\n.\nPlease share your available time for a quick call or visit. Thank you!`
   };
-
 
 
   return <div className="site-shell">
@@ -267,7 +260,7 @@ function App() {
           <span className="section-kicker lime">GET THERE</span>
           <h3>{showDirections === "fci" ? "FCI X Roads" : "Laxmi Nagar"}</h3>
           <p>Open Google Maps for directions to the {showDirections === "fci" ? "main" : "Godavarikhani"} branch.</p>
-    <a
+          <a
             className="button button-lime"
             href={
               showDirections === "fci"
