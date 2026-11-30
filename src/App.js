@@ -77,6 +77,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [fulfillment, setFulfillment] = useState("Gym Pickup — FCI X Roads");
+  const [customerName, setCustomerName] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
   const [category, setCategory] = useState("All Products");
   const [activeGallery, setActiveGallery] = useState("fci");
   const [cart, setCart] = useState([]);
@@ -95,10 +97,13 @@ function App() {
     setCartOpen(true);
   };
   const updateQty = (key, delta) => setCart((items) => items.map((item) => item.key === key ? { ...item, qty: Math.max(0, item.qty + delta) } : item).filter((item) => item.qty));
-  const orderCart = () => {
-    const lines = cart.map((item) => `• ${item.name} (${item.flavor}, ${item.size}) × ${item.qty} — ₹${item.price * item.qty}`).join("\n");
-    window.location.href = wa(`Hi TRUFIT GYM! I'd like to order:\n${lines}\n\nEstimated total: ₹${cartTotal}\nPickup / delivery: ${fulfillment}\nName: \nPhone: `);
-  };
+  const orderCart = (event) => {
+  event.preventDefault();
+  const lines = cart.map((item) => `• ${item.name} (${item.flavor}, ${item.size}) × ${item.qty} — ₹${item.price * item.qty}`).join("\n");
+  window.location.href = wa(
+    `Hi TRUFIT GYM! I'd like to order:\n${lines}\n\nEstimated total: ₹${cartTotal}\nPickup / delivery: ${fulfillment}\nName: ${customerName}\nPhone: ${customerPhone}`
+  );
+};
   const submitTrial = (event) => {
     event.preventDefault();
     window.location.href = wa(
@@ -332,35 +337,54 @@ function App() {
             )}
           </div>
 
-          {cart.length > 0 && (
-            <div style={{ borderTop: "1px solid #262d35", paddingTop: "16px", marginTop: "20px" }}>
-              <label style={{ display: "block", marginBottom: "14px" }}>
-                <small style={{ display: "block", color: "#9aa2ac", marginBottom: "6px" }}>Pickup / Delivery</small>
-                <select
-                  value={fulfillment}
-                  onChange={(e) => setFulfillment(e.target.value)}
-                  style={{ width: "100%", padding: "10px", background: "#0b0d10", color: "#fff", border: "1px solid #262d35" }}
-                >
-                  <option>Gym Pickup — FCI X Roads</option>
-                  <option>Gym Pickup — Laxmi Nagar</option>
-                  <option>Local Delivery — Ramagundam</option>
-                </select>
-              </label>
+         {cart.length > 0 && (
+  <form onSubmit={orderCart} style={{ borderTop: "1px solid #262d35", paddingTop: "16px", marginTop: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>
+    <label>
+      <small style={{ display: "block", color: "#9aa2ac", marginBottom: "4px" }}>Your Name</small>
+      <input
+        required
+        value={customerName}
+        onChange={(e) => setCustomerName(e.target.value)}
+        placeholder="Enter your full name"
+        style={{ width: "100%", padding: "10px", background: "#0b0d10", color: "#fff", border: "1px solid #262d35" }}
+      />
+    </label>
 
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
-                <span style={{ color: "#9aa2ac" }}>Estimated Total</span>
-                <strong style={{ fontSize: "20px" }}>₹{cartTotal.toLocaleString("en-IN")}</strong>
-              </div>
+    <label>
+      <small style={{ display: "block", color: "#9aa2ac", marginBottom: "4px" }}>Phone Number</small>
+      <input
+        required
+        type="tel"
+        value={customerPhone}
+        onChange={(e) => setCustomerPhone(e.target.value)}
+        placeholder="10-digit mobile number"
+        style={{ width: "100%", padding: "10px", background: "#0b0d10", color: "#fff", border: "1px solid #262d35" }}
+      />
+    </label>
 
-              <button type="button" className="button button-lime full-button" onClick={orderCart}>
-                Order on WhatsApp <MessageCircle size={17} />
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-    )}
+    <label>
+      <small style={{ display: "block", color: "#9aa2ac", marginBottom: "4px" }}>Pickup / Delivery</small>
+      <select
+        value={fulfillment}
+        onChange={(e) => setFulfillment(e.target.value)}
+        style={{ width: "100%", padding: "10px", background: "#0b0d10", color: "#fff", border: "1px solid #262d35" }}
+      >
+        <option>Gym Pickup — FCI X Roads</option>
+        <option>Gym Pickup — Laxmi Nagar</option>
+        <option>Local Delivery — Ramagundam</option>
+      </select>
+    </label>
 
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "4px" }}>
+      <span style={{ color: "#9aa2ac" }}>Estimated Total</span>
+      <strong style={{ fontSize: "20px" }}>₹{cartTotal.toLocaleString("en-IN")}</strong>
+    </div>
+
+    <button type="submit" className="button button-lime full-button">
+      Order on WhatsApp <MessageCircle size={17} />
+    </button>
+  </form>
+)}
                 
     {showDirections && (
       <div className="modal-backdrop" onClick={() => setShowDirections(null)} style={{ zIndex: 9999 }}>
