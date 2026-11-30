@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import "./App.css";
-import { ArrowUpRight, Clock3, Instagram, MapPin, Menu, MessageCircle, Plus, ShoppingBag, X, Zap } from "lucide-react";
+import { ArrowUpRight, Clock3, Instagram, MapPin, Menu, MessageCircle, Minus, Plus, ShoppingBag, X, Zap } from "lucide-react";
 
 const WA = "916303040951";
 const GENERAL_WA_MESSAGE = "Hello TRUFIT GYM Team! I visited your official website and would like to book a Free Trial Session & enquire about membership packages. Please share your available time for a quick call or visit. Thank you!";
@@ -256,6 +256,112 @@ function App() {
 
     <div className="mobile-bottom"><button onClick={() => scrollTo("trial")}><Zap size={17} /> Free Trial</button><button onClick={() => scrollTo("store")}><ShoppingBag size={17} /> Shop Supplements</button></div>
 
+   {cartOpen && (
+      <div className="modal-backdrop" onClick={() => setCartOpen(false)} style={{ zIndex: 9999 }}>
+        <div
+          className="cart-drawer"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            position: "fixed",
+            top: 0,
+            right: 0,
+            width: "min(420px, 100vw)",
+            height: "100vh",
+            background: "var(--panel, #12161b)",
+            borderLeft: "1px solid #262d35",
+            padding: "24px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            overflowY: "auto",
+          }}
+        >
+          <div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
+              <div>
+                <span className="section-kicker lime">YOUR BAG</span>
+                <h3 style={{ margin: 0 }}>Supplement Order ({cartCount})</h3>
+              </div>
+              <button className="modal-close" onClick={() => setCartOpen(false)}><X /></button>
+            </div>
+
+            {cart.length === 0 ? (
+              <p style={{ color: "#9aa2ac", marginTop: "40px" }}>Your bag is empty. Pick a supplement and flavour to get started.</p>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                {cart.map((item) => (
+                  <div
+                    key={item.key}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      padding: "12px",
+                      background: "#0b0d10",
+                      border: "1px solid #252c34",
+                      gap: "12px",
+                    }}
+                  >
+                    <div>
+                      <strong style={{ display: "block" }}>{item.name}</strong>
+                      <small style={{ color: "#9aa2ac" }}>{item.flavor} · {item.size}</small>
+                      <div style={{ color: "var(--lime)", fontWeight: 600, marginTop: "4px" }}>
+                        ₹{(item.price * item.qty).toLocaleString("en-IN")}
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                      <button
+                        type="button"
+                        onClick={() => updateQty(item.key, -1)}
+                        style={{ background: "#1b2027", border: "1px solid #2d3540", color: "#fff", width: "28px", height: "28px", display: "grid", placeItems: "center", cursor: "pointer" }}
+                      >
+                        <Minus size={14} />
+                      </button>
+                      <span style={{ minWidth: "20px", textAlign: "center" }}>{item.qty}</span>
+                      <button
+                        type="button"
+                        onClick={() => updateQty(item.key, 1)}
+                        style={{ background: "#1b2027", border: "1px solid #2d3540", color: "#fff", width: "28px", height: "28px", display: "grid", placeItems: "center", cursor: "pointer" }}
+                      >
+                        <Plus size={14} />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {cart.length > 0 && (
+            <div style={{ borderTop: "1px solid #262d35", paddingTop: "16px", marginTop: "20px" }}>
+              <label style={{ display: "block", marginBottom: "14px" }}>
+                <small style={{ display: "block", color: "#9aa2ac", marginBottom: "6px" }}>Pickup / Delivery</small>
+                <select
+                  value={fulfillment}
+                  onChange={(e) => setFulfillment(e.target.value)}
+                  style={{ width: "100%", padding: "10px", background: "#0b0d10", color: "#fff", border: "1px solid #262d35" }}
+                >
+                  <option>Gym Pickup — FCI X Roads</option>
+                  <option>Gym Pickup — Laxmi Nagar</option>
+                  <option>Local Delivery — Ramagundam</option>
+                </select>
+              </label>
+
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
+                <span style={{ color: "#9aa2ac" }}>Estimated Total</span>
+                <strong style={{ fontSize: "20px" }}>₹{cartTotal.toLocaleString("en-IN")}</strong>
+              </div>
+
+              <button type="button" className="button button-lime full-button" onClick={orderCart}>
+                Order on WhatsApp <MessageCircle size={17} />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    )}
+
+                
     {showDirections && (
       <div className="modal-backdrop" onClick={() => setShowDirections(null)} style={{ zIndex: 9999 }}>
         <div className="direction-modal" onClick={(e) => e.stopPropagation()}>
